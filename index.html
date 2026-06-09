@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donor Finder</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-brand">
+      <div class="logo-mark">BD</div>
+      <div>
+        <h1>Blood Donor Finder</h1>
+        <p>Find donors and register new donors in seconds.</p>
+      </div>
+    </div>
+    <button id="logoutButton" class="button button-secondary">Logout</button>
+  </header>
+
+  <main class="page-shell app-shell">
+    <section class="panel panel-form">
+      <h2>Register Donor</h2>
+      <form id="donorForm" class="donor-form">
+        <div class="form-group">
+          <label for="donorName">Name</label>
+          <input type="text" id="donorName" name="name" placeholder="Enter full name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="donorAge">Age</label>
+          <input type="number" id="donorAge" name="age" min="16" max="80" placeholder="Age" required />
+        </div>
+
+        <div class="form-group">
+          <label for="donorBloodGroup">Blood Group</label>
+          <select id="donorBloodGroup" name="bloodGroup" required>
+            <option value="">Select blood group</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="donorPhone">Phone Number</label>
+          <input type="tel" id="donorPhone" name="phone" placeholder="9876543210" pattern="[0-9]{10}" required />
+        </div>
+
+        <div class="form-group">
+          <label for="donorCity">City</label>
+          <input type="text" id="donorCity" name="city" placeholder="Enter city" required />
+        </div>
+
+        <button type="submit" class="button button-primary">Save Donor</button>
+        <p id="formMessage" class="form-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="panel panel-list">
+      <div class="list-header">
+        <h2>Donor List</h2>
+        <div class="search-group">
+          <input id="searchInput" type="search" placeholder="Search by name, city, or phone" />
+          <select id="filterBloodGroup">
+            <option value="">All blood groups</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="donorList" class="donor-list"></div>
+
+      <div id="contactCard" class="contact-card hidden" aria-live="polite">
+        <h3>Contact Donor</h3>
+        <p><strong>Name:</strong> <span id="detailName"></span></p>
+        <p><strong>Blood Group:</strong> <span id="detailBloodGroup"></span></p>
+        <p><strong>Phone:</strong> <span id="detailPhone"></span></p>
+        <p><strong>City:</strong> <span id="detailCity"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
